@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
+    [SerializeField] private AudioClip muerteSonido;
     [SerializeField] private BoxCollider2D collider2D;
     [SerializeField] private Renderer render;
     [SerializeField] private Material deathMaterial;
@@ -28,6 +29,7 @@ public class EnemyManager : MonoBehaviour
     {
         render.material = deathMaterial;
         muerto = true;
+        SoundManager.instance.ReproducirSonido(muerteSonido);
     }
     private void TiempoMuerte()
     {

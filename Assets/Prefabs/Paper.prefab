@@ -182,10 +182,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5db920b2ef10e3346bcb1565884ceed3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
+  muerteSonido: {fileID: 8300000, guid: e978affccb8c816498bf2d01aed57a8f, type: 3}
   collider2D: {fileID: 4714224492033499556}
   render: {fileID: 9179672954735658312}
   deathMaterial: {fileID: 2100000, guid: d29c1998ecac9784db22458c38298994, type: 2}
   ballon: {fileID: 0}
+  muerto: 0
   velocity: 4
 --- !u!114 &5692028921798923544
 MonoBehaviour:

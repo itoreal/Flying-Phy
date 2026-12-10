@@ -9,7 +9,8 @@ public class Cascada : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             ballon.exploto = true;
-           
+            SoundManager.instance.ReproducirSonido(ballon.audioPop);
+            SoundManager.instance.ReproducirMusica(ballon.musicaMuerte);
         }
     }
     void Start()

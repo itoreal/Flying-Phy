@@ -5,6 +5,9 @@ using UnityEngine.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private AudioClip inflarClip, musicaJuego;
+    private float duracionSonido;
+    private float duracionSonidoOriginal = 0.745f;
     [SerializeField] private Animator animator;
     [SerializeField] private GameObject ballon;
     [SerializeField] private Ballon ballonScript ;
@@ -23,6 +26,8 @@ public class PlayerMovement : MonoBehaviour
         ballon.transform.position = new Vector2(ballon.transform.position.x, ballon.transform.position.y + Time.deltaTime );
         ballon.transform.localScale = new Vector2(ballon.transform.localScale.x + Time.deltaTime, ballon.transform.localScale.y + Time.deltaTime);
         rigidbody2D.gravityScale = rigidbody2D.gravityScale - Time.deltaTime * 0.1f;
+        duracionSonido -= Time.deltaTime;
+        if (duracionSonido <= 0) { SoundManager.instance.ReproducirSonido(inflarClip); duracionSonido = duracionSonidoOriginal; }
     }
     private void desinflar()
     {
@@ -39,6 +44,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!ballonScript.exploto)
         {
+            if (Input.GetMouseButtonDown(0))
+            {
+                SoundManager.instance.ReproducirSonido(inflarClip);
+                duracionSonido = duracionSonidoOriginal;
+            }
             if (Input.GetMouseButton(0))
             {
                 animator.Play("Cerdo Soplando");
@@ -58,11 +68,14 @@ public class PlayerMovement : MonoBehaviour
         animator.Play("Player Death");
         collider.enabled = false; 
         rigidbody2D.linearVelocityX = 0;
+        
     }
     
     
     void Start()
     {
+        SoundManager.instance.ReproducirMusica(musicaJuego);
+        duracionSonido = duracionSonidoOriginal;
         dimencionesBallon = ballon.transform.localScale;
     }
 

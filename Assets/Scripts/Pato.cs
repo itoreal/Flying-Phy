@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Pato : MonoBehaviour
 {
+    [SerializeField] private AudioClip disparoSound;
     [SerializeField] private EnemyManager enemy;
     [SerializeField] private GameObject bala;
     [SerializeField] private Ballon ballon;
@@ -40,7 +41,7 @@ public class Pato : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (tiempoAnimacionActual <= 0) { animator.Play("Pato Idle"); Instantiate(bala, transform.position, Quaternion.Euler(0, 0, 0)); recargaActual = tiempoRecarga; tiempoAnimacionActual = tiempoAnimacion; }
+        if (tiempoAnimacionActual <= 0) { animator.Play("Pato Idle");SoundManager.instance.ReproducirSonido(disparoSound); Instantiate(bala, transform.position, Quaternion.Euler(0, 0, 0)); recargaActual = tiempoRecarga; tiempoAnimacionActual = tiempoAnimacion; }
             Disparo();
         
     }
