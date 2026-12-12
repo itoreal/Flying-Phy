@@ -8,12 +8,12 @@ public class VolverAlMenu : MonoBehaviour, IPointerExitHandler, IPointerEnterHan
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        transform.localScale = new Vector3(5, 7);
+        transform.localScale = new Vector3(2, 3,1);
         SoundManager.instance.ReproducirSonido(sonidoPasarMouse);
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        transform.localScale = new Vector3(4, 6);
+        transform.localScale = new Vector3(1, 2,1);
     }
     public void VolverMenu()
     {

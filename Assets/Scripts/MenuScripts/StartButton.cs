@@ -11,12 +11,12 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        transform.localScale = new Vector3(5, 7);
+        transform.localScale = new Vector3(3, 5);
         SoundManager.instance.ReproducirSonido(sonidoPasarMouse);
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        transform.localScale = new Vector3(4, 6);
+        transform.localScale = new Vector3(2, 4);
     }
 
     public void IniciarJuego()

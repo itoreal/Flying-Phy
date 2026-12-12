@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.026, y: 7.67, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -160,7 +160,7 @@ MonoBehaviour:
   deathMaterial: {fileID: 2100000, guid: d29c1998ecac9784db22458c38298994, type: 2}
   ballon: {fileID: 0}
   muerto: 0
-  velocity: 1
+  velocity: 2
 --- !u!114 &1423734533227762343
 MonoBehaviour:
   m_ObjectHideFlags: 0

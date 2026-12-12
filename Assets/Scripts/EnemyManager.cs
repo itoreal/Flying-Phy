@@ -51,8 +51,8 @@ public class EnemyManager : MonoBehaviour
     {   if (ballon != null && muerto == false)
         {
             transform.position = Vector2.MoveTowards(transform.position, ballon.transform.position, velocity * Time.deltaTime);
-            if (transform.position.x < ballon.transform.position.x) { transform.localScale = new Vector3(-3, 3, 1); }
-            if (transform.position.x > ballon.transform.position.x) { transform.localScale = new Vector3(3, 3, 1); }
+            if (transform.position.x < ballon.transform.position.x) { transform.localScale = new Vector3(-6, 6, 1); }
+            if (transform.position.x > ballon.transform.position.x) { transform.localScale = new Vector3(6, 6, 1); }
         }
         TiempoMuerte();
     }

@@ -53,8 +53,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 animator.Play("Cerdo Soplando");
                 horizontal = cam.ScreenToWorldPoint(Input.mousePosition);
-                if (transform.position.x < horizontal.x) { velocity = 5; }
-                if (transform.position.x > horizontal.x) { velocity = -5; }
+                if (transform.position.x < horizontal.x) { velocity = 3; }
+                if (transform.position.x > horizontal.x) { velocity = -3; }
                 rigidbody2D.totalForce = new Vector2(rigidbody2D.totalForce.x, 0);
                 rigidbody2D.linearVelocityX = velocity;
                 rigidbody2D.linearVelocityY = potenciaJump;
@@ -86,8 +86,8 @@ public class PlayerMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if (rigidbody2D.linearVelocityX < 0) { transform.localScale = new Vector3(3, 3, 1); }
-        if (rigidbody2D.linearVelocityX > 0) { transform.localScale = new Vector3(-3, 3, 1); }
+        if (rigidbody2D.linearVelocityX < 0) { transform.localScale = new Vector3(1, 1, 1); }
+        if (rigidbody2D.linearVelocityX > 0) { transform.localScale = new Vector3(-1, 1, 1); }
         Jump();
         if (ballonScript.exploto) { Death();}
     }
